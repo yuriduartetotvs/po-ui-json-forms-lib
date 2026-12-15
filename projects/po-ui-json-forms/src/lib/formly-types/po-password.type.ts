@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FieldType, FieldTypeConfig } from '@ngx-formly/core';
 import { PoFieldModule } from '@po-ui/ng-components';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
@@ -19,10 +19,11 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
       [p-maxlength]="props.maxLength ?? 100"
       [p-minlength]="props.minLength ?? 0"
       [ngModel]="formControl.value"
+      [ngModelOptions]="{ standalone: true }"
       (ngModelChange)="formControl.setValue($event)">
     </po-password>
   `,
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [PoFieldModule, ReactiveFormsModule, FormsModule]
 })
 export class FormlyFieldPoPassword extends FieldType<FieldTypeConfig> {}

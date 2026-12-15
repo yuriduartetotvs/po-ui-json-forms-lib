@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FieldType, FieldTypeConfig } from '@ngx-formly/core';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { PoFieldModule } from '@po-ui/ng-components';
@@ -35,7 +35,9 @@ import { PoFieldModule } from '@po-ui/ng-components';
       [p-text-wrap]="props['textWrap']"
       [p-virtual-scroll]="props['virtualScroll']"
       [ngModel]="formControl.value"
+      [ngModelOptions]="{ standalone: true }"
       (ngModelChange)="formControl.setValue($event)"
+      [additionalHelpEventTrigger]="props['onAdditionalHelp'] ? 'event' : 'none'"
       (p-additional-help)="props['onAdditionalHelp'] && props['onAdditionalHelp']($event)"
       (p-change)="props['onChange'] && props['onChange']($event)"
       (p-change-visible-columns)="props['onChangeVisibleColumns'] && props['onChangeVisibleColumns']($event)"
@@ -45,7 +47,7 @@ import { PoFieldModule } from '@po-ui/ng-components';
       (p-selected)="props['onSelected'] && props['onSelected']($event)">
     </po-lookup>
   `,
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [PoFieldModule, ReactiveFormsModule, FormsModule]
 })
 export class FormlyFieldPoLookup extends FieldType<FieldTypeConfig> {}

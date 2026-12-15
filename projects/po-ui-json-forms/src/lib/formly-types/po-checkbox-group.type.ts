@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FieldType, FieldTypeConfig } from '@ngx-formly/core';
 import { PoFieldModule } from '@po-ui/ng-components';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
@@ -16,10 +16,11 @@ import { Observable } from 'rxjs';
       [p-columns]="props['columns']"
       [p-optional]="props['optional']"
       [ngModel]="formControl.value"
+      [ngModelOptions]="{ standalone: true }"
       (ngModelChange)="formControl.setValue($event)">
     </po-checkbox-group>
   `,
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [PoFieldModule, ReactiveFormsModule, FormsModule]
 })
 export class FormlyFieldPoCheckboxGroup extends FieldType<FieldTypeConfig> {

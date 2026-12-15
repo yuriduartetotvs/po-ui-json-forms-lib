@@ -12,12 +12,12 @@ npm install po-ui-json-forms @po-ui/ng-components @ngx-formly/core
 
 Esta biblioteca requer as seguintes dependências peer:
 
-- `@angular/common: ^19.2.0`
-- `@angular/core: ^19.2.0`
-- `@angular/forms: ^19.2.0`
-- `@ngx-formly/core: ^6.0.0`
-- `@po-ui/ng-components: ^18.0.0`
-- `rxjs: ~7.8.0`
+- `@angular/common: ^22.0.0`
+- `@angular/core: ^22.0.0`
+- `@angular/forms: ^22.0.0`
+- `@ngx-formly/core: ^11.0.0`
+- `@po-ui/ng-components: ^22.0.0`
+- `rxjs: ~7.8.1`
 
 ## Configuração
 
