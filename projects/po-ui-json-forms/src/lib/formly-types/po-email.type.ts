@@ -18,13 +18,9 @@ import { ReactiveFormsModule, FormsModule, Validators } from '@angular/forms';
       [p-maxlength]="props.maxLength || 100"
       [p-minlength]="props.minLength || 0"
       [ngModel]="formControl.value"
-<<<<<<< Updated upstream
+      [ngModelOptions]="{ standalone: true }"
       (ngModelChange)="onValueChange($event)"
       (p-change)="onEmailChange($event)">
-=======
-      [ngModelOptions]="{ standalone: true }"
-      (ngModelChange)="formControl.setValue($event)">
->>>>>>> Stashed changes
     </po-email>
   `,
   changeDetection: ChangeDetectionStrategy.Eager,

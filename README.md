@@ -130,9 +130,9 @@ export class AppComponent {
     {
       key: 'nome',
       type: 'po-input',
-      mask: '@@@-999-9999', // Exemplo de máscara
-      maskFormatModel: false
       props: {
+        mask: '@@@-999-9999', // Exemplo de máscara
+        maskFormatModel: false,
         label: 'Nome Completo',
         placeholder: 'Digite seu nome completo',
         required: true,

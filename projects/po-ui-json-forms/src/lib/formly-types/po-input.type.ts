@@ -31,17 +31,13 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
       [p-error-async-properties]="props['errorAsyncProperties']"
       [p-emit-all-changes]="props['emitAllChanges']"
       [ngModel]="formControl.value"
-<<<<<<< Updated upstream
+      [ngModelOptions]="{ standalone: true }"
       (ngModelChange)="formControl.setValue($event)"
       (p-blur)="props['onBlur'] && props['onBlur']($event)"
       (p-change)="props['onChange'] && props['onChange']($event)"
       (p-change-model)="props['onChangeModel'] && props['onChangeModel']($event)"
       (p-enter)="props['onEnter'] && props['onEnter']($event)"
       (p-keydown)="props['onKeydown'] && props['onKeydown']($event)">
-=======
-      [ngModelOptions]="{ standalone: true }"
-      (ngModelChange)="formControl.setValue($event)">
->>>>>>> Stashed changes
     </po-input>
   `,
   changeDetection: ChangeDetectionStrategy.Eager,

@@ -15,10 +15,6 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
       [p-readonly]="!!props.readonly"
       [p-rows]="props.rows || 3"
       [p-maxlength]="props.maxLength || 0"
-<<<<<<< Updated upstream
-      [p-maxlength]="props.maxLength || 0"
-=======
->>>>>>> Stashed changes
       [p-optional]="props['optional']"
       [ngModel]="formControl.value"
       [ngModelOptions]="{ standalone: true }"

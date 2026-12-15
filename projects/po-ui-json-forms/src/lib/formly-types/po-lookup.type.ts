@@ -37,6 +37,7 @@ import { PoFieldModule } from '@po-ui/ng-components';
       [ngModel]="formControl.value"
       [ngModelOptions]="{ standalone: true }"
       (ngModelChange)="formControl.setValue($event)"
+      [additionalHelpEventTrigger]="props['onAdditionalHelp'] ? 'event' : 'none'"
       (p-additional-help)="props['onAdditionalHelp'] && props['onAdditionalHelp']($event)"
       (p-change)="props['onChange'] && props['onChange']($event)"
       (p-change-visible-columns)="props['onChangeVisibleColumns'] && props['onChangeVisibleColumns']($event)"
