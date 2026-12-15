@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FieldType, FieldTypeConfig } from '@ngx-formly/core';
 import { PoFieldModule } from '@po-ui/ng-components';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
@@ -21,10 +21,11 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
       [p-clean]="props['clean']"
       [p-optional]="props['optional']"
       [ngModel]="formControl.value"
+      [ngModelOptions]="{ standalone: true }"
       (ngModelChange)="formControl.setValue($event)">
     </po-number>
   `,
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [PoFieldModule, ReactiveFormsModule, FormsModule]
 })
 export class FormlyFieldPoNumber extends FieldType<FieldTypeConfig> {}

@@ -9,7 +9,7 @@ Uma biblioteca Angular que integra o **PO-UI** com **NGX Formly** para criação
 - ✅ Formulários dinâmicos via configuração JSON
 - ✅ Validação reativa integrada
 - ✅ Templates pré-definidos
-- ✅ Compatível com Angular 19+
+- ✅ Compatível com Angular 22+
 - ✅ Componentes standalone
 
 ## 📦 Instalação
@@ -24,18 +24,18 @@ Esta biblioteca requer as seguintes dependências:
 
 ```json
 {
-  "@angular/common": "^19.0.0",
-  "@angular/core": "^19.0.0",
-  "@angular/forms": "^19.0.0",
-  "@ngx-formly/core": "^7.0.0",
-  "@po-ui/ng-components": "~19.0.0",
-  "rxjs": "~7.8.0"
+  "@angular/common": "^22.0.0",
+  "@angular/core": "^22.0.0",
+  "@angular/forms": "^22.0.0",
+  "@ngx-formly/core": "^11.0.0",
+  "@po-ui/ng-components": "^22.0.0",
+  "rxjs": "~7.8.1"
 }
 ```
 
 ## ⚙️ Configuração
 
-### Angular 19 (Standalone Bootstrap)
+### Angular 22 (Standalone Bootstrap)
 
 Configure no seu `app.config.ts`:
 

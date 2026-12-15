@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FieldType, FieldTypeConfig } from '@ngx-formly/core';
 import { PoFieldModule } from '@po-ui/ng-components';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
@@ -31,15 +31,20 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
       [p-error-async-properties]="props['errorAsyncProperties']"
       [p-emit-all-changes]="props['emitAllChanges']"
       [ngModel]="formControl.value"
+<<<<<<< Updated upstream
       (ngModelChange)="formControl.setValue($event)"
       (p-blur)="props['onBlur'] && props['onBlur']($event)"
       (p-change)="props['onChange'] && props['onChange']($event)"
       (p-change-model)="props['onChangeModel'] && props['onChangeModel']($event)"
       (p-enter)="props['onEnter'] && props['onEnter']($event)"
       (p-keydown)="props['onKeydown'] && props['onKeydown']($event)">
+=======
+      [ngModelOptions]="{ standalone: true }"
+      (ngModelChange)="formControl.setValue($event)">
+>>>>>>> Stashed changes
     </po-input>
   `,
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [PoFieldModule, ReactiveFormsModule, FormsModule]
 })
 export class FormlyFieldPoInput extends FieldType<FieldTypeConfig> {}

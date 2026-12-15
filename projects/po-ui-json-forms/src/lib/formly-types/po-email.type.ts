@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FieldType, FieldTypeConfig } from '@ngx-formly/core';
 import { PoFieldModule } from '@po-ui/ng-components';
 import { ReactiveFormsModule, FormsModule, Validators } from '@angular/forms';
@@ -18,11 +18,16 @@ import { ReactiveFormsModule, FormsModule, Validators } from '@angular/forms';
       [p-maxlength]="props.maxLength || 100"
       [p-minlength]="props.minLength || 0"
       [ngModel]="formControl.value"
+<<<<<<< Updated upstream
       (ngModelChange)="onValueChange($event)"
       (p-change)="onEmailChange($event)">
+=======
+      [ngModelOptions]="{ standalone: true }"
+      (ngModelChange)="formControl.setValue($event)">
+>>>>>>> Stashed changes
     </po-email>
   `,
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [PoFieldModule, ReactiveFormsModule, FormsModule]
 })
 export class FormlyFieldPoEmail extends FieldType<FieldTypeConfig> {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { FieldType, FieldTypeConfig } from '@ngx-formly/core';
 import { PoFieldModule } from '@po-ui/ng-components';
@@ -31,13 +31,14 @@ import { PoFieldModule } from '@po-ui/ng-components';
       [p-placeholder-search]="props['placeholderSearch']"
       [p-show-required]="props['showRequired']"
       [ngModel]="formControl.value"
+      [ngModelOptions]="{ standalone: true }"
       (ngModelChange)="formControl.setValue($event)"
       (p-blur)="props['onBlur'] && props['onBlur']($event)"
       (p-change)="props['onChange'] && props['onChange']($event)"
       (p-keydown)="props['onKeydown'] && props['onKeydown']($event)">
     </po-multiselect>
   `,
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [PoFieldModule, ReactiveFormsModule, FormsModule]
 })
 export class FormlyFieldPoMultiselect extends FieldType<FieldTypeConfig> {
