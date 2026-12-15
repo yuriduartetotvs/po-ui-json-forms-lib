@@ -20,33 +20,25 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           registry-url: https://registry.npmjs.org
 
-      - name: Check whether the package version changed
+      - name: Check whether the version is already on npm
         id: version
-        env:
-          BASE_SHA: ${{ github.event.before }}
         run: |
-          PACKAGE_FILE=projects/po-ui-json-forms/package.json
-          CURRENT_VERSION=$(node -p "require('./$PACKAGE_FILE').version")
+          PACKAGE_FILE=./projects/po-ui-json-forms/package.json
+          NAME=$(node -p "require('$PACKAGE_FILE').name")
+          VERSION=$(node -p "require('$PACKAGE_FILE').version")
 
-          if [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          BASE_VERSION=$(git show "$BASE_SHA:$PACKAGE_FILE" | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")
-          if [ "$CURRENT_VERSION" != "$BASE_VERSION" ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          else
+          if [ -n "$(npm view "$NAME@$VERSION" version 2>/dev/null)" ]; then
+            echo "$NAME@$VERSION already published, skipping."
             echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Install dependencies
