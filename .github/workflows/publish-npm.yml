@@ -1,0 +1,70 @@
+name: Publish to npm
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - projects/po-ui-json-forms/package.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+
+      - name: Check whether the package version changed
+        id: version
+        env:
+          BASE_SHA: ${{ github.event.before }}
+        run: |
+          PACKAGE_FILE=projects/po-ui-json-forms/package.json
+          CURRENT_VERSION=$(node -p "require('./$PACKAGE_FILE').version")
+
+          if [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          BASE_VERSION=$(git show "$BASE_SHA:$PACKAGE_FILE" | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")
+          if [ "$CURRENT_VERSION" != "$BASE_VERSION" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install dependencies
+        if: steps.version.outputs.changed == 'true'
+        run: npm ci
+
+      - name: Build library
+        if: steps.version.outputs.changed == 'true'
+        run: npm run build
+
+      - name: Publish package
+        if: steps.version.outputs.changed == 'true'
+        working-directory: dist/po-ui-json-forms
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "::error::Configure the NPM_TOKEN repository secret with an npm publish token."
+            exit 1
+          fi
+          npm publish --access public
